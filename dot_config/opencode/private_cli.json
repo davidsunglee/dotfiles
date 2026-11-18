@@ -1,8 +1,8 @@
 {
   "$schema": "https://opencode.ai/v2/cli.json",
   "theme": {
-    "name": "nightowl",
-    "mode": "light"
+    "name": "vesper",
+    "mode": "dark"
   },
   "diffs": {
     "wrap": "word"

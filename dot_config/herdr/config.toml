@@ -10,7 +10,7 @@ onboarding = false
 # the map, not these lines. Keep the fence comments intact.
 # >>> theme-controller (managed) >>>
 [theme]
-name = "one-light"
+name = "vesper"
 auto_switch = true
 dark_name = "vesper"
 light_name = "one-light"
