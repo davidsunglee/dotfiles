@@ -45,10 +45,17 @@
     "frontend-design@claude-plugins-official": true,
     "linear@claude-plugins-official": true,
     "swift-lsp@claude-plugins-official": true,
-    "typescript-lsp@claude-plugins-official": true,
-    "pyright-lsp@claude-plugins-official": true
+    "pyright-lsp@claude-plugins-official": true,
+    "typescript7-lsp@local": true
   },
-  "extraKnownMarketplaces": {},
+  "extraKnownMarketplaces": {
+    "local": {
+      "source": {
+        "source": "directory",
+        "path": "{{ .chezmoi.homeDir }}/.claude/local-plugins"
+      }
+    }
+  },
   "effortLevel": "xhigh",
   "modelSettings": {
     "claude-sonnet-5": {
