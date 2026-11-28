@@ -332,10 +332,32 @@ _theme_write_rex() {
   _theme_rex_record $slot "$slug"
 }
 
+# --- keylight viewer (links the Ghostty theme files; writes theme.conf) -------
+# keylight derives all of its colors from Ghostty theme files, so no per-theme
+# map is needed: every slug's file is linked into its config directory, and
+# theme.conf names the light/dark pair. The viewer watches that directory and
+# flips light/dark natively, so this only needs rewriting when the slots/pin
+# change (via _theme_propagate), NOT on every OS flip.
+_theme_write_keylight() {
+  local dir="${KEYLIGHT_CONFIG:-${XDG_CONFIG_HOME:-$HOME/.config}/keylight}"
+  local slug file
+  mkdir -p "$dir/themes" || return 1
+  for slug in $THEME_SLUGS; do
+    file="$(_theme_ghostty_file "${THEME_GHOSTTY[$slug]}")" || continue
+    [[ "$dir/themes/$slug" -ef "$file" ]] || ln -sfn "$file" "$dir/themes/$slug"
+  done
+
+  # A pin applies to both appearances, as it does for the other tools.
+  local pin; pin="$(_theme_get pin)"
+  local conf="light = ${pin:-$(_theme_get light)}"$'\n'"dark = ${pin:-$(_theme_get dark)}"
+  [[ -r "$dir/theme.conf" && "$(<"$dir/theme.conf")" == "$conf" ]] && return 0
+  print -r -- "$conf" > "$dir/theme.conf.tmp" && mv -f "$dir/theme.conf.tmp" "$dir/theme.conf"
+}
+
 # --- propagate a change to every tool ---------------------------------------
 # fzf/bat/delta/LS_COLORS follow via env (_theme_env); Ghostty, herdr, hunk,
-# btop, Zed, opencode via their config files; Rex via its client actions.
-# Neovim polls; lazygit reads at launch — no writers needed here.
+# btop, Zed, opencode, keylight via their config files; Rex via its client
+# actions. Neovim polls; lazygit reads at launch — no writers needed here.
 _theme_propagate() {
   _theme_env
   _theme_write_ghostty
@@ -345,6 +367,7 @@ _theme_propagate() {
   _theme_write_zed
   _theme_write_opencode
   _theme_write_rex
+  _theme_write_keylight
   # Everything precmd would do on a slug change is done; don't let the next
   # prompt redo it (a second Rex import before Rex saves the first = duplicate).
   _THEME_CUR="$(_theme_effective)"
