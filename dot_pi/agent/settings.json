@@ -1,21 +1,21 @@
 {
-  "lastChangelogVersion": "1.5.2",
+  "lastChangelogVersion": "1.10.0",
   "defaultProvider": "openai-codex",
-  "defaultModel": "gpt-6-astra",
+  "defaultModel": "gpt-6.3-astra",
   "defaultThinkingLevel": "medium",
   "enabledModels": [
     "anthropic/claude-fable-5-2",
     "anthropic/claude-opus-5-5",
     "anthropic/claude-sonnet-5-5",
-    "openai-codex/gpt-6-astra",
-    "openai-codex/gpt-6.1-sol",
+    "openai-codex/gpt-6.3-astra",
+    "openai-codex/gpt-6.2-sol",
     "openai-codex/gpt-6.1-terra"
   ],
   "packages": [
     "npm:pi-web-access",
     "npm:@aliou/pi-processes",
-    "npm:@aphotic/pi-flow",
-    "npm:@aphotic/pi-mux-subagents",
+    "npm:@aphotic/pi-ideas",
+    "npm:@aphotic/pi-flow-ux",
     "npm:@juicesharp/rpiv-todo"
   ],
   "autocompleteMaxVisible": 10,
@@ -27,7 +27,7 @@
     "anthropicExtraUsage": false
   },
   "extensionChangelogVersions": {
-    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.47.0",
-    "{\"source\":\"npm:@aliou/pi-processes\",\"scope\":\"user\"}": "0.13.6"
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.49.0",
+    "{\"source\":\"npm:@aliou/pi-processes\",\"scope\":\"user\"}": "0.14.0"
   }
 }
